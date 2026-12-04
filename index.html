@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Youth Constitutional Review | Civic and Legal Education for Students</title>
+<meta name="description" content="Student-led explainers of famous court cases, civil rights, and constitutional protections for middle and high school students.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600&family=Newsreader:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14213d;--navy2:#22335a;--cream:#f6efe0;--cream2:#ebe2cd;--white:#fff;--ink:#1b2438;--brass:#8a6a1f;--line:#d9ccb0;
+--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:1.125rem/1.65 var(--serif)}
+a{color:var(--navy2)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+header{background:var(--navy);color:var(--cream);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:.7rem;padding-bottom:.7rem}
+.brand{font:700 1.3rem var(--serif);color:var(--white);text-decoration:none}
+nav{display:flex;gap:.2rem;flex-wrap:wrap}
+nav a{font:600 .88rem var(--sans);color:var(--cream);text-decoration:none;padding:.45rem .75rem;border-radius:3px}
+nav a:hover{background:var(--navy2)}
+nav a[aria-current=page]{background:var(--cream);color:var(--navy)}
+.view{display:none}.view.on{display:block}
+.hero{background:var(--navy);color:var(--cream);padding:4rem 0 4.5rem}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:center}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;color:var(--navy);margin:0 0 .6rem}
+.hero h1{color:var(--white);font-size:clamp(2.2rem,5.5vw,3.8rem);letter-spacing:-.01em}
+.hero p{font-size:1.25rem;max-width:34em;color:#e8dfc9}
+.btn{display:inline-block;font:600 .95rem var(--sans);background:var(--cream);color:var(--navy);padding:.75rem 1.3rem;border-radius:3px;text-decoration:none;border:2px solid var(--cream);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--cream)}
+.btn.dark{background:var(--navy);color:var(--white);border-color:var(--navy)}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.5rem}
+.headnote{background:var(--cream);color:var(--ink);padding:1.4rem 1.5rem;border-top:6px double var(--navy);border-bottom:6px double var(--navy)}
+.headnote .cite{font:600 .85rem var(--sans);color:var(--brass)}
+.headnote h2{font-size:1.5rem;margin:.3rem 0 .5rem}
+.headnote p{font-size:1.05rem;margin:0;color:var(--ink)}
+section.block{padding:3.5rem 0}
+section.block.alt{background:var(--white)}
+h2{font-size:clamp(1.7rem,3.5vw,2.3rem)}
+.lede{font-size:1.25rem;max-width:40em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;margin-top:1.5rem}
+.panel{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--navy);padding:1.3rem}
+.alt .panel{background:var(--cream)}
+.panel h3{font-size:1.25rem}.panel p{margin:0;font-size:1.02rem}
+.pagehead{background:var(--navy);color:var(--cream);padding:3rem 0}
+.pagehead h1{color:var(--white);font-size:clamp(2rem,4.5vw,3rem);margin:0 0 .4rem}
+.pagehead p{margin:0;max-width:40em;color:#e8dfc9}
+.tools{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin:2rem 0 1rem}
+input[type=search],input[type=text],input[type=email],textarea{font:1rem var(--sans);padding:.75rem .9rem;border:1px solid #9a8f74;border-radius:3px;background:var(--white);color:var(--ink);width:100%}
+.tools input{flex:1 1 260px;width:auto}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{font:600 .85rem var(--sans);padding:.4rem .85rem;border:1px solid var(--navy);background:transparent;color:var(--navy);border-radius:99px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--navy);color:var(--white)}
+.count{font:.9rem var(--sans);color:#5b5642;margin:0 0 1rem}
+details.case,details.right{background:var(--white);border:1px solid var(--line);border-left:6px solid var(--navy);margin-bottom:1rem}
+summary{cursor:pointer;padding:1.1rem 1.3rem;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;font:600 1.5rem var(--sans);color:var(--brass)}
+details[open]>summary::after{content:"\2212"}
+summary .name{font:700 1.3rem var(--serif);color:var(--navy);display:block}
+summary .meta{font:.85rem var(--sans);color:#5b5642}
+.body{padding:0 1.3rem 1.3rem;border-top:1px solid var(--line)}
+.body h4{font:600 .9rem var(--sans);color:var(--brass);margin:1.1rem 0 .2rem}
+.body p,.body ul{margin:0;font-size:1.05rem}
+.body ul{padding-left:1.2rem}
+.tag{display:inline-block;font:600 .75rem var(--sans);background:var(--cream2);color:var(--navy);padding:.15rem .55rem;border-radius:3px;margin-right:.3rem}
+.empty{padding:2rem;background:var(--white);border:1px dashed #9a8f74;text-align:center}
+.notice{background:var(--cream2);border-left:6px solid var(--brass);padding:1rem 1.3rem;font-size:1rem;margin:1.5rem 0}
+.notice strong{font-family:var(--sans)}
+label{display:block;font:600 .9rem var(--sans);margin:1rem 0 .3rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+footer{background:var(--navy);color:#d8cfb8;padding:2.5rem 0;font:.9rem/1.6 var(--sans)}
+footer a{color:var(--cream)}footer p{max-width:46em;margin:.4rem 0}
+@media(max-width:780px){.hero .wrap,.cols{grid-template-columns:1fr}.hero{padding:2.5rem 0 3rem}header{position:static}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.panel,details.case,details.right,.notice,.empty{border-radius:10px}
+.btn{border-radius:10px}.tag{border-radius:6px}
+body{font-size:1.2rem}
+.word{font-size:1rem}.word b{font:700 1.15rem var(--serif);color:var(--navy);display:block}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#home" id="brand-name">The Youth Constitutional Review</a>
+  <nav aria-label="Main">
+    <a href="#home">Home</a><a href="#cases">Case Library</a><a href="#rights">Know Your Rights</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- HOME -->
+<div class="view" id="home">
+  <section class="hero"><div class="wrap">
+    <div>
+      <h1>The Constitution belongs to students, too.</h1>
+      <p>We're students who read real court cases and explain them in plain English. Case stories and rights guides made for middle and high schoolers.</p>
+      <div class="btns"><a class="btn" href="#cases">Browse the case library</a><a class="btn ghost" href="#rights">Know your rights</a></div>
+    </div>
+    <article class="headnote" aria-label="Featured case">
+      <span class="cite">Tinker v. Des Moines, 393 U.S. 503 (1969)</span>
+      <h2>Students do not shed their rights at the schoolhouse gate.</h2>
+      <p>The Supreme Court protected students who wore black armbands to protest the Vietnam War, so long as the protest did not substantially disrupt school.</p>
+    </article>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <h2>Learn the law in three easy steps</h2>
+    <p class="lede">Every brief and guide follows the same plain structure, so you always know where to look.</p>
+    <div class="grid">
+      <div class="panel"><h3>Read the case</h3><p>Each brief tells what happened, the big question, what the court decided, and why it matters to you.</p></div>
+      <div class="panel"><h3>Know your rights</h3><p>Short guides on speech, searches, police questions, and equal treatment, written for students.</p></div>
+      <div class="panel"><h3>Join the conversation</h3><p>Suggest a case, request a topic, or bring a workshop to your class or club.</p></div>
+    </div>
+  </div></section>
+
+  <section class="block alt"><div class="wrap">
+    <h2>Words to know</h2>
+    <p class="lede">Court cases come with their own vocabulary. Start here.</p>
+    <div class="grid" id="words"></div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <h2>Recently added briefs</h2>
+    <div id="recent" style="margin-top:1.5rem"></div>
+    <a class="btn dark" href="#cases">See all cases</a>
+  </div></section>
+</div>
+
+<!-- CASES -->
+<div class="view" id="cases">
+  <div class="pagehead"><div class="wrap"><h1>Case Library</h1><p>Famous Supreme Court cases explained in plain English for middle and high school students. Search by name or topic.</p></div></div>
+  <div class="wrap" style="padding-bottom:3rem">
+    <div class="tools">
+      <input type="search" id="q" placeholder="Search cases, e.g. “Miranda” or “First Amendment”" aria-label="Search cases">
+      <div class="chips" id="chips" role="group" aria-label="Filter by topic"></div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div id="list"></div>
+    <div class="notice"><strong>Educational use only.</strong> These briefs simplify real decisions and are not legal advice. Read the full opinion linked in each brief for the complete picture.</div>
+  </div>
+</div>
+
+<!-- RIGHTS -->
+<div class="view" id="rights">
+  <div class="pagehead"><div class="wrap"><h1>Know Your Rights</h1><p>A starting guide to constitutional protections that matter to students. Rules vary by state, school, and situation.</p></div></div>
+  <div class="wrap" style="padding:2rem 1.25rem 3rem">
+    <div class="notice"><strong>Educational information, not legal advice.</strong> If you are in legal trouble or think your rights were violated, talk to a parent or guardian, a licensed attorney, or a legal aid organization such as the ACLU or your local bar association's youth line.</div>
+    <div id="rightsList"></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="view" id="about">
+  <div class="pagehead"><div class="wrap"><h1>About</h1><p>A student-led initiative making the law readable.</p></div></div>
+  <section class="block"><div class="wrap cols">
+    <div>
+      <h2>Our mission</h2>
+      <p>Most students first meet the Constitution as a list of dates and names. We think it should feel like what it is: a set of protections that apply to you, today. We write clear case briefs and rights guides so that any middle or high school student can understand how the law works and why it matters.</p>
+      <p><em>Replace this paragraph with your group's own story: who started it, when, and why.</em></p>
+    </div>
+    <div>
+      <h2>How we work</h2>
+      <ul>
+        <li>We start with the primary source: the court's own opinion.</li>
+        <li>We write in plain English a middle schooler can follow, without losing accuracy.</li>
+        <li>Every brief is reviewed by a second student editor before publishing.</li>
+        <li>We correct errors quickly and say so when we do.</li>
+      </ul>
+      <div class="notice"><strong>Disclaimer.</strong> We are students and educators, not attorneys. Nothing on this site is legal advice, and reading it does not create an attorney-client relationship.</div>
+    </div>
+  </div></section>
+  <section class="block alt"><div class="wrap">
+    <h2>The team</h2>
+    <div class="grid" id="team"></div>
+  </div></section>
+</div>
+
+<!-- CONTACT -->
+<div class="view" id="contact">
+  <div class="pagehead"><div class="wrap"><h1>Contact</h1><p>Suggest a case, report a correction, or ask about a classroom visit.</p></div></div>
+  <section class="block"><div class="wrap cols">
+    <form id="cform">
+      <label for="cn">Your name</label><input type="text" id="cn" required>
+      <label for="ce">Your email</label><input type="email" id="ce" required>
+      <label for="cm">Message</label><textarea id="cm" rows="6" required></textarea>
+      <div class="btns"><button class="btn dark" type="submit">Send message</button></div>
+      <p style="font:.85rem var(--sans);color:#5b5642">This opens your email app with the message ready to send.</p>
+    </form>
+    <div>
+      <h2>Other ways to reach us</h2>
+      <p>Email: <a id="mail" href="#contact"></a></p>
+      <p>Include the case name and a source link when you suggest a new brief, so our editors can check it quickly.</p>
+      <div class="notice"><strong>Please do not send private legal details.</strong> We cannot give legal advice or represent anyone.</div>
+    </div>
+  </div></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <strong style="color:var(--white)" id="foot-name"></strong>
+  <p><strong>Educational disclaimer:</strong> This website provides general civic and legal education for students. It is not legal advice, does not create an attorney-client relationship, and may not reflect the latest changes in the law. Laws and school policies vary by state and district. For advice about a real situation, consult a licensed attorney.</p>
+  <p>Case summaries are original student writing based on public court opinions.</p>
+</div></footer>
+
+<script>
+/* ============================================================
+   EDIT ME: SITE SETTINGS
+   ============================================================ */
+const SITE = {
+  name: "The Youth Constitutional Review",
+  email: "hello@example.org"      // <- put your real email here
+};
+
+/* ============================================================
+   EDIT ME: TEAM (add or remove lines)
+   ============================================================ */
+const TEAM = [
+  { name: "Student Name", role: "Founder and Editor-in-Chief", bio: "Short bio goes here." },
+  { name: "Student Name", role: "Case Brief Writer", bio: "Short bio goes here." },
+  { name: "Student Name", role: "Outreach Lead", bio: "Short bio goes here." }
+];
+
+/* ============================================================
+   EDIT ME: CASE LIBRARY
+   To add a case: copy any block between { and }, paste it at the
+   TOP of the list (newest first), and change the text between the
+   quotation marks. Keep the commas. Do not use straight double
+   quotes inside your text (use ’ or “ ” instead).
+   ============================================================ */
+const CASES = [
+  /* COPY-AND-PASTE TEMPLATE (remove the slashes and stars around it to use it)
+  {
+    name: "Case Name v. Other Side",
+    cite: "000 U.S. 000 (0000)",
+    year: 0000,
+    topic: "Student Speech",
+    amendment: "First Amendment",
+    question: "The big legal question, in one sentence.",
+    facts: "What happened, in your own words.",
+    decision: "What the court decided and how the justices voted.",
+    why: "Why it matters to students today.",
+    link: "https://www.oyez.org/cases/..."
+  },
+  */
+  {
+    name: "Tinker v. Des Moines Independent Community School District",
+    cite: "393 U.S. 503 (1969)",
+    year: 1969,
+    topic: "Student Speech",
+    amendment: "First Amendment",
+    question: "Can a school ban students from wearing armbands to protest a war?",
+    facts: "Students wore black armbands to protest the Vietnam War. The school suspended them under a new rule banning armbands.",
+    decision: "The Court ruled 7 to 2 for the students. Schools may limit speech only if it would materially and substantially disrupt school activities.",
+    why: "It is the foundation of student speech rights: students do not give up free expression when they enter school.",
+    link: "https://www.oyez.org/cases/1968/21"
+  },
+  {
+    name: "Gideon v. Wainwright",
+    cite: "372 U.S. 335 (1963)",
+    year: 1963,
+    topic: "Police and Criminal Procedure",
+    amendment: "Sixth Amendment",
+    question: "Must states provide a lawyer to people who are charged with serious crimes and cannot afford one?",
+    facts: "Clarence Gideon was charged with burglary in Florida and asked for a court-appointed lawyer. The judge refused, and he defended himself and was convicted.",
+    decision: "The Court ruled unanimously that states must provide a lawyer to defendants in felony cases who cannot afford one.",
+    why: "It is the basis of public defender systems and the principle of a fair trial regardless of wealth.",
+    link: "https://www.oyez.org/cases/1962/155"
+  },
+  {
+    name: "Brown v. Board of Education",
+    cite: "347 U.S. 483 (1954)",
+    year: 1954,
+    topic: "Equal Protection",
+    amendment: "Fourteenth Amendment",
+    question: "Does racial segregation in public schools violate the Constitution?",
+    facts: "Black students and their families in several states challenged laws that required separate public schools for Black and white children.",
+    decision: "The Court ruled unanimously that separate educational facilities are inherently unequal and violate the Equal Protection Clause.",
+    why: "It overturned the “separate but equal” rule in public education and became a cornerstone of the civil rights movement.",
+    link: "https://www.oyez.org/cases/1940-1955/347us483"
+  },
+];
+
+/* ============================================================
+   EDIT ME: KNOW YOUR RIGHTS (same copy-and-paste idea)
+   ============================================================ */
+const RIGHTS = [
+  { title: "Free speech at school", summary: "First Amendment",
+    points: ["Students may express opinions at school unless it substantially disrupts learning or invades others' rights (Tinker).","Threats, harassment, and some vulgar or school-sponsored speech can be limited.","Online posts away from school get more protection, but serious threats and bullying can still be punished (Mahanoy)."] },
+  { title: "Searches of you and your belongings", summary: "Fourth Amendment",
+    points: ["School officials generally need reasonable suspicion to search a student's bag or locker (T.L.O.).","Police usually need a warrant, consent, or a recognized exception to search.","You can say clearly and calmly, “I do not consent to a search.” Do not physically resist."] },
+  { title: "Talking to police", summary: "Fifth Amendment",
+    points: ["You may stay silent. You can say, “I want to remain silent and I want a lawyer.”","Police must give Miranda warnings before custodial questioning.","Stay calm, keep your hands visible, and do not run. Ask, “Am I free to go?”"] },
+  { title: "Equal treatment", summary: "Fourteenth Amendment",
+    points: ["Public schools cannot discriminate on the basis of race, and federal law also protects against discrimination based on sex, disability, and national origin.","If you face discrimination, document what happened and tell a trusted adult or report it to your school's civil rights coordinator."] },
+  { title: "Fairness when you are disciplined", summary: "Due process",
+    points: ["Before serious discipline such as suspension, students are generally entitled to notice of the charges and a chance to tell their side.","Ask for the school's written discipline policy and for any decision in writing."] }
+];
+
+/* ============================================================
+   EDIT ME: WORDS TO KNOW (add your own terms the same way)
+   ============================================================ */
+const WORDS = [
+  { term: "Amendment", def: "A change or addition to the Constitution. The first ten are called the Bill of Rights." },
+  { term: "Plaintiff", def: "The person or group who starts a lawsuit." },
+  { term: "Defendant", def: "The person or group being sued or accused of a crime." },
+  { term: "Appeal", def: "Asking a higher court to review a lower court's decision." },
+  { term: "Precedent", def: "An earlier court decision that judges use as a guide in similar cases later." },
+  { term: "Dissent", def: "A written opinion by a judge who disagrees with the majority." }
+];
+
+/* ====================== SITE CODE (no need to edit below) ====================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+document.title = SITE.name + " | Civic and Legal Education for Students";
+$("#brand-name").textContent = SITE.name; $("#foot-name").textContent = SITE.name;
+$("#mail").textContent = SITE.email; $("#mail").href = "mailto:" + SITE.email;
+
+function caseHTML(c, open) {
+  return `<details class="case"${open ? " open" : ""}><summary>
+    <span class="name">${esc(c.name)}</span>
+    <span class="meta">${esc(c.cite)}</span><br>
+    <span class="tag">${esc(c.topic)}</span><span class="tag">${esc(c.amendment)}</span></summary>
+    <div class="body">
+      <h4>The question</h4><p>${esc(c.question)}</p>
+      <h4>The facts</h4><p>${esc(c.facts)}</p>
+      <h4>The decision</h4><p>${esc(c.decision)}</p>
+      <h4>Why it matters to you</h4><p>${esc(c.why)}</p>
+      ${c.link ? `<p style="margin-top:1rem"><a href="${esc(c.link)}" target="_blank" rel="noopener">Read the full opinion</a></p>` : ""}
+    </div></details>`;
+}
+
+let topic = "All";
+const topics = ["All", ...new Set(CASES.map(c => c.topic))];
+function renderChips() {
+  $("#chips").innerHTML = topics.map(t => `<button class="chip" aria-pressed="${t === topic}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+}
+function renderCases() {
+  const q = $("#q").value.trim().toLowerCase();
+  const out = CASES.filter(c =>
+    (topic === "All" || c.topic === topic) &&
+    (!q || Object.values(c).join(" ").toLowerCase().includes(q)));
+  $("#count").textContent = out.length + (out.length === 1 ? " case" : " cases");
+  $("#list").innerHTML = out.length ? out.map(c => caseHTML(c)).join("")
+    : `<div class="empty">No cases match your search. Try a different word or choose “All.”</div>`;
+}
+$("#chips").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  topic = b.dataset.t; renderChips(); renderCases();
+});
+$("#q").addEventListener("input", renderCases);
+
+$("#recent").innerHTML = CASES.slice(0, 3).map(c => caseHTML(c)).join("");
+$("#words").innerHTML = WORDS.map(w => `<div class="panel word"><b>${esc(w.term)}</b>${esc(w.def)}</div>`).join("");
+$("#rightsList").innerHTML = RIGHTS.map(r => `<details class="right"><summary><span class="name">${esc(r.title)}</span><span class="meta">${esc(r.summary)}</span></summary><div class="body"><ul style="margin-top:1rem">${r.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div></details>`).join("");
+$("#team").innerHTML = TEAM.map(t => `<div class="panel"><h3>${esc(t.name)}</h3><p><strong style="font-family:var(--sans);font-size:.85rem">${esc(t.role)}</strong></p><p style="margin-top:.4rem">${esc(t.bio)}</p></div>`).join("");
+
+$("#cform").addEventListener("submit", e => {
+  e.preventDefault();
+  const body = `${$("#cm").value}\n\nFrom: ${$("#cn").value} (${$("#ce").value})`;
+  location.href = `mailto:${SITE.email}?subject=${encodeURIComponent("Message from " + SITE.name + " website")}&body=${encodeURIComponent(body)}`;
+});
+
+const pages = ["home", "cases", "rights", "about", "contact"];
+function route() {
+  const id = pages.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  pages.forEach(p => $("#" + p).classList.toggle("on", p === id));
+  document.querySelectorAll("nav a").forEach(a => a.getAttribute("href") === "#" + id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  window.scrollTo(0, 0);
+}
+addEventListener("hashchange", route);
+renderChips(); renderCases(); route();
+</script>
+</body>
+</html>
